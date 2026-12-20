@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>슬기로운 핑퐁 체험</title>
+<meta name="description" content="중·고등학생용 핑퐁로봇 수업 웹 교안. 인공지능 4단계, 자율주행 0~5단계, 핑퐁 큐브 제원을 배우고 드로잉봇 모션 코딩 시뮬레이터로 도형을 그려봅니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="슬기로운 핑퐁 체험">
+<meta property="og:description" content="중·고등학생용 핑퐁로봇 수업 웹 교안. 인공지능 4단계, 자율주행 0~5단계, 핑퐁 큐브 제원을 배우고 드로잉봇 모션 코딩 시뮬레이터로 도형을 그려봅니다.">
+<meta property="og:url" content="https://blluesky.github.io/pingpong-robot-lesson/">
+<meta name="theme-color" content="#ffd21f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd21f'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%2316181d'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--y:#ffd21f;--y2:#f5b800;--ink:light-dark(#16181d,#f3f1ea);--bg:light-dark(#fffdf5,#121418);--card:light-dark(#ffffff,#1c1f26);--line:light-dark(#ece6cf,#2c313b);--mute:light-dark(#5b6170,#a6adbb);--dk:#16181d;--r:#ef4444;--g:#10b981;--b:#3b82f6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,4.5vw,42px)}h3{font-size:22px}
+p{margin:.4em 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 16px;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px}
+.grid{display:grid;gap:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--dk);color:#fff}
+header .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;flex:none}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--y);color:var(--dk);display:grid;place-items:center;font-style:normal;font-family:"Black Han Sans"}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{flex:none;color:#d6d9e0;text-decoration:none;padding:9px 13px;border-radius:12px;font-size:14px;font-weight:700}
+nav a:hover,nav a.on{background:var(--y);color:var(--dk)}
+#promiseBtn{flex:none;background:#2a2e37;color:var(--y);font-size:14px}
+@media(max-width:700px){.logo span{display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><i>P</i><span>슬기로운 핑퐁 체험</span></a>
+    <nav id="nav">
+      <a href="#p1">1교시 이론·AI</a><a href="#p2">2교시 드로잉봇</a><a href="#p3">3교시 오토카</a><a href="#clean">수업 후 정리</a>
+    </nav>
+    <button id="promiseBtn">수업 전 약속</button>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--y);color:var(--dk);padding:48px 0 56px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(38px,6.5vw,64px)}
+.hero h1 b{display:block;font-weight:400;color:#fff;-webkit-text-stroke:2px var(--dk);paint-order:stroke fill}
+.hero p{font-size:17px;max-width:34em;margin:18px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{background:var(--dk);color:#fff;text-decoration:none;padding:11px 16px;border-radius:999px;font-weight:700;font-size:14px}
+.chips a.alt{background:#fff;color:var(--dk)}
+.stage{background:#fff;border:3px solid var(--dk);border-radius:28px;box-shadow:8px 8px 0 var(--dk);aspect-ratio:4/3;position:relative;overflow:hidden;background-image:linear-gradient(#0000000d 1px,transparent 1px),linear-gradient(90deg,#0000000d 1px,transparent 1px);background-size:22px 22px}
+.stage canvas{width:100%;height:100%;display:block}
+.stage span{position:absolute;left:14px;bottom:12px;font-size:13px;font-weight:700;background:var(--dk);color:var(--y);padding:4px 10px;border-radius:99px}
+.notice{background:var(--dk);color:#fff;font-size:14px;font-weight:700}
+.notice .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:10px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>슬기로운 핑퐁 체험<b>AI · 자율주행 · 로봇 코딩</b></h1>
+      <p>인공지능과 자율주행의 원리를 배우고, 핑퐁로봇 드로잉봇(304)과 오토카(201)를 직접 조립·연결·코딩하는 3교시 수업입니다.</p>
+      <div class="chips">
+        <a href="#p1">1교시 시작하기 →</a>
+        <a class="alt" href="#sim">드로잉봇 시뮬레이터</a>
+      </div>
+    </div>
+    <div class="stage"><canvas id="heroCv"></canvas><span>드로잉봇이 별을 그리는 중</span></div>
+  </div>
+</section>
+<div class="notice"><div class="wrap">
+  <span style="color:var(--y)">필수 안내</span>
+  <span>활동이 끝나면 교구는 처음 상태 그대로, 노란 버튼을 길게 눌러 전원 OFF!</span>
+  <span><i class="dot" style="background:var(--g)"></i>LED 켜짐 = 전원 ON</span>
+  <span><i class="dot" style="background:#6b7280"></i>LED 꺼짐 = 전원 OFF</span>
+</div></div>
+
+<style>
+.sec{padding:64px 0 24px}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:26px;flex-wrap:wrap}
+.tag{background:var(--dk);color:var(--y);font-weight:900;padding:8px 14px;border-radius:14px;font-size:15px;flex:none}
+.tag.y{background:var(--y);color:var(--dk)}
+.head p{color:var(--mute);margin:4px 0 0}
+.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.tabs button{background:light-dark(#f4f1e4,#262a33);color:var(--ink);font-size:14px}
+.tabs button.on{background:var(--y);color:var(--dk)}
+.lvl{background:var(--dk);color:#fff;border-radius:18px;padding:22px;min-height:180px}
+.lvl small{color:var(--y);font-weight:900}
+.lvl .bar{height:10px;background:#2f3440;border-radius:99px;margin:14px 0 12px;overflow:hidden}
+.lvl .bar i{display:block;height:100%;background:var(--y);border-radius:99px;transition:width .4s}
+.pill{display:inline-block;background:#2a2e37;color:#ffe680;font-size:14px;font-weight:700;padding:6px 12px;border-radius:12px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.mini div{border-radius:16px;padding:12px 14px;background:light-dark(#fff7cf,#2b2817);font-size:14px}
+.mini b{display:block;font-size:16px}
+.facts{display:grid;gap:8px;margin-top:12px;font-size:15px}
+.facts div{padding:10px 14px;border-radius:14px;background:light-dark(#f7f5ec,#22262e)}
+</style>
+<section class="sec" id="p1">
+  <div class="wrap">
+    <div class="head"><span class="tag">1교시</span><div><h2>이론 및 체험 : AI · 자율주행 · 핑퐁로봇</h2><p>인공지능의 개념, 자율주행 단계, 핑퐁 큐브의 하드웨어를 알아봅니다.</p></div></div>
+
+    <div class="grid two">
+      <div class="card">
+        <h3>인공지능(AI)이란?</h3>
+        <p><b>人工知能, 인간이 만든 지능.</b> 인간의 지적 능력을 컴퓨터와 기계로 학습시켜 구현하는 과학기술입니다.</p>
+        <div class="facts">
+          <div><b>발전 배경</b> · 2000년대 컴퓨팅 파워 성장, 우수한 알고리즘, 스마트폰·네트워크로 쌓인 데이터</div>
+          <div><b>핵심 능력</b> · 기계 학습, 언어·시각·청각 인지, 상황 이해와 추론</div>
+        </div>
+        <div class="mini">
+          <div>일상 속 학습<b>강아지 배변 훈련</b></div>
+          <div>기계학습 체험<b>엔트리 가위바위보</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>인공지능 4단계 레벨</h3>
+        <p style="color:var(--mute)">레벨을 눌러 어떻게 똑똑해지는지 비교해보세요.</p>
+        <div class="tabs" id="aiTabs"></div>
+        <div class="lvl" id="aiBox"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#auto{margin-top:18px}
+.road{position:relative;height:120px;border-radius:18px;background:#2a2e37;margin:18px 0;overflow:hidden}
+.road::before{content:"";position:absolute;left:0;right:0;top:58px;border-top:4px dashed #ffd21f99;animation:lane 1s linear infinite}
+@keyframes lane{to{transform:translateX(-36px)}}
+.car{position:absolute;top:30px;transition:left .5s;width:120px;transform:translateX(-50%)}
+.driver{transition:opacity .4s}
+input[type=range]{width:100%;accent-color:var(--y2);height:28px}
+.steps6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 16px}
+.steps6 button{background:light-dark(#f4f1e4,#262a33);color:var(--ink);padding:0 4px;font-size:14px}
+.steps6 button.on{background:var(--dk);color:var(--y)}
+.autoTxt{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--dk);color:#fff;border-radius:18px;padding:18px 20px}
+.autoTxt small{color:var(--y);font-weight:900}
+.autoTxt div:first-child{font-size:19px;font-weight:700}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.flow div{border-radius:16px;padding:14px;background:light-dark(#f7f5ec,#22262e);position:relative}
+.flow div:last-child{background:var(--y);color:var(--dk)}
+.flow b{display:block;font-size:14px;color:light-dark(#9a7400,var(--y))}
+.flow div:last-child b{color:var(--dk)}
+@media(max-width:700px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.steps6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<div class="wrap">
+  <div class="card" id="auto">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+      <div><h3>자율주행차 5단계</h3><p style="color:var(--mute)">슬라이더를 움직이면 운전자가 점점 사라집니다.</p></div>
+      <span class="tag y" id="autoBadge" style="font-size:20px">0단계</span>
+    </div>
+    <div class="road">
+      <svg class="car" id="car" viewBox="0 0 120 60" aria-hidden="true">
+        <rect x="6" y="18" width="108" height="28" rx="10" fill="#ffd21f" stroke="#16181d" stroke-width="3"/>
+        <path d="M28 18 L40 4 H82 L96 18Z" fill="#fff" stroke="#16181d" stroke-width="3"/>
+        <circle class="driver" id="driver" cx="54" cy="12" r="6" fill="#16181d"/>
+        <circle cx="30" cy="48" r="9" fill="#16181d"/><circle cx="90" cy="48" r="9" fill="#16181d"/>
+        <path id="sensor" d="M114 28 L120 20 V40Z" fill="#3b82f6" opacity="0"/>
+      </svg>
+    </div>
+    <input id="autoRange" type="range" min="0" max="5" value="0" aria-label="자율주행 단계">
+    <div class="steps6" id="autoBtns"></div>
+    <div class="autoTxt" id="autoTxt"></div>
+
+    <h3 style="margin-top:28px">인공지능 자율주행 순서도</h3>
+    <div class="flow">
+      <div><b>1 · 준비</b>카메라 설정을 초기화하고 사물 인식을 준비합니다.</div>
+      <div><b>2 · 주행 시작</b>사물 인식을 시작하고 정해진 속도로 달립니다.</div>
+      <div><b>3 · 사물 인식</b>도로 모양을 인식해 직진하거나 회전합니다.</div>
+      <div><b>4 · 반복 ↻</b>조건문을 무한 반복하며 트랙을 계속 주행합니다.</div>
+    </div>
+  </div>
+</div>
+
+<style>
+#spec{margin-top:18px}
+.cube{background:var(--dk);color:#fff;border-radius:24px;padding:24px;display:grid;place-items:center;text-align:center}
+.cube svg{width:200px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.cube h3{color:var(--y);font-size:26px;margin-top:8px}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.specs div{border-radius:16px;padding:14px;background:light-dark(#f7f5ec,#22262e)}
+.specs small{color:var(--mute);font-weight:700;display:block}
+.specs b{font-size:18px}
+.specs .w{grid-column:1/-1}
+.sensor{background:light-dark(#fff7cf,#2b2817)!important}
+@media(max-width:520px){.specs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap">
+  <div class="grid two" id="spec">
+    <div class="cube">
+      <svg viewBox="0 0 220 200" aria-label="핑퐁 큐브">
+        <polygon points="110,18 185,56 110,94 35,56" fill="#3a404d" stroke="#5a6272" stroke-width="2"/>
+        <polygon points="35,56 110,94 110,174 35,136" fill="#262b35" stroke="#5a6272" stroke-width="2"/>
+        <polygon points="185,56 110,94 110,174 185,136" fill="#1b1f27" stroke="#5a6272" stroke-width="2"/>
+        <ellipse cx="95" cy="48" rx="11" ry="6" fill="#ffd21f"/>
+        <ellipse cx="128" cy="60" rx="13" ry="7" fill="#cbd5e1"/><ellipse cx="128" cy="60" rx="5" ry="3" fill="#0f172a"/>
+        <circle cx="72" cy="116" r="20" fill="#cbd5e1"/><circle cx="72" cy="116" r="7" fill="#fff"/>
+        <rect x="142" y="102" width="8" height="32" rx="2" fill="#05070c"/><rect x="130" y="114" width="32" height="8" rx="2" fill="#05070c"/>
+      </svg>
+      <h3>핑퐁 큐브</h3>
+      <p style="color:#c5cad4">핑퐁로봇의 메인 모듈 · 노란 버튼이 전원</p>
+    </div>
+    <div class="card">
+      <h3>핑퐁로봇 제원 & 핵심 센서</h3>
+      <div class="specs">
+        <div><small>크기 / 무게</small><b>36×36×36mm · 48g</b></div>
+        <div><small>배터리</small><b>3.7V Lipo · 300mAh</b></div>
+        <div class="w"><small>구성 요소</small>스텝모터, CPU보드, 배터리, 제어버튼, 부저, 컬러 LED, 외부센서 확장포트, 모터 연결부 1개, ‘+’자 홈 5개</div>
+        <div class="sensor"><small>자이로센서</small><b>기울기 감지</b><br>각속도로 로봇의 기울기와 무게중심을 알아냅니다.</div>
+        <div class="sensor"><small>근접센서</small><b>장애물 감지</b><br>앞에 있는 물체와의 거리를 감지합니다.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.check{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.check label{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:light-dark(#f7f5ec,#22262e);cursor:pointer;font-weight:500}
+.check input{width:20px;height:20px;accent-color:var(--y2);flex:none}
+.check label:has(input:checked){background:light-dark(#fff1a8,#3a3415);text-decoration:line-through;text-decoration-color:#0006}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.pair div{border-radius:16px;padding:14px;background:light-dark(#f7f5ec,#22262e);font-size:15px}
+.pair b{display:block;margin-bottom:2px}
+.pair .k{background:var(--dk);color:#fff}
+.led{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.led span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:4px 10px;border-radius:99px;background:#2a2e37}
+.led i{width:12px;height:12px;border-radius:50%;animation:blink 1.4s infinite}
+.led span:nth-child(2) i{animation-delay:.3s}.led span:nth-child(3) i{animation-delay:.6s}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="p2">
+  <div class="wrap">
+    <div class="head"><span class="tag y">2교시</span><div><h2>기본활동 : 드로잉봇 (Drawing Bot 304)</h2><p>로봇을 조립·연결하고 모션 메이커로 도형을 코딩합니다.</p></div></div>
+    <div class="grid two">
+      <div class="card">
+        <h3>준비물 체크</h3>
+        <ul class="check">
+          <li><label><input type="checkbox" id="k1"> 핑퐁 큐브 3개</label></li>
+          <li><label><input type="checkbox" id="k2"> 바퀴 2개</label></li>
+          <li><label><input type="checkbox" id="k3"> 판 1개</label></li>
+          <li><label><input type="checkbox" id="k4"> 노란색 연결 부품 (홀더, 링크 등)</label></li>
+          <li><label><input type="checkbox" id="k5"> 펜 1개</label></li>
+          <li><label><input type="checkbox" id="k6"> 리벳 툴 (분해 툴)</label></li>
+        </ul>
+        <p style="margin-top:14px;font-size:15px"><b>미션 순서</b> · 조종 연습 → 종이컵 넘어뜨리기 → 도형 그리기</p>
+      </div>
+      <div class="card">
+        <h3>앱 연결 & 페어링</h3>
+        <div class="pair">
+          <div><b>1. 앱 설치 & 권한</b>Play 스토어에서 “pingpong robot” 설치 후 태블릿의 위치 정보와 블루투스를 켭니다.</div>
+          <div><b>2. 그룹 ID 설정</b>앱 실행 → 좌측 메뉴(≡) → 그룹 마법사에서 그룹 ID 번호를 고르고 ON.</div>
+          <div><b>3. 로봇 모델 선택</b>큐브 3개 그림을 고른 뒤 Drawing Bot (304)를 선택합니다.</div>
+          <div class="k"><b style="color:var(--y)">4. 큐브 순서대로 연결</b>버튼을 눌러 LED 색을 확인하세요.
+            <div class="led"><span><i style="background:var(--r)"></i>1번 빨강</span><span><i style="background:var(--g)"></i>2번 초록</span><span><i style="background:var(--b)"></i>3번 파랑</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#sim{background:var(--dk);color:#fff;padding:56px 0;margin-top:24px}
+#sim h2{color:var(--y)}
+.simg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;margin-top:20px;align-items:start}
+.board{position:relative;height:420px;border-radius:22px;overflow:hidden;background:#fff;border:3px solid var(--y);background-image:linear-gradient(#0000000f 1px,transparent 1px),linear-gradient(90deg,#0000000f 1px,transparent 1px);background-size:22px 22px}
+.board canvas{width:100%;height:100%;display:block}
+#status{position:absolute;left:12px;top:12px;background:var(--dk);color:var(--y);font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px}
+.panel{background:#22262e;border-radius:18px;padding:16px;margin-bottom:12px}
+.panel h4{margin:0 0 10px;font-size:14px;color:#c5cad4}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button,.blocks button{background:#2f3440;color:#fff;font-size:14px}
+.presets button.on{background:var(--y);color:var(--dk)}
+.blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.blocks .pd{background:#4a3f10;color:var(--y)}.blocks .pu{background:#13305c;color:#9cc3ff}
+.params{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:#c5cad4}
+.params label{display:flex;align-items:center;gap:6px}
+.params input{width:72px;font:16px inherit;padding:6px 8px;border-radius:10px;border:0;background:#16181d;color:#fff}
+#seq{min-height:96px;max-height:170px;overflow-y:auto;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;background:#16181d;border-radius:12px;padding:8px}
+#seq button{min-height:32px;padding:0 10px;font-size:13px;border-radius:9px;background:#2f3440;color:#e6e8ee}
+#seq button.cur{background:var(--y);color:var(--dk)}
+.run{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#runBtn{background:var(--y);color:var(--dk);font-size:17px;min-height:52px}
+#resetBtn{background:#3a404d;color:#fff;min-height:52px}
+.angle{margin-top:16px;background:#22262e;border-radius:18px;padding:16px 18px;font-size:15px;color:#d6d9e0}
+.angle b{color:var(--y)}
+.tog{display:inline-flex;background:#16181d;border-radius:12px;padding:3px;margin-top:8px}
+.tog button{min-height:38px;font-size:14px;background:none;color:#c5cad4}
+.tog button.on{background:var(--y);color:var(--dk)}
+@media(max-width:900px){.simg{grid-template-columns:minmax(0,1fr)}.board{height:340px}}
+</style>
+<section id="sim">
+  <div class="wrap">
+    <h2>드로잉봇 모션 메이커 시뮬레이터</h2>
+    <p style="color:#c5cad4">프리셋을 고르거나 블록을 쌓아 코딩한 다음 ▶ 실행! 시퀀스의 블록을 누르면 지워집니다.</p>
+    <div class="simg">
+      <div>
+        <div class="board"><canvas id="cv"></canvas><div id="status">대기 중</div></div>
+        <div class="angle">
+          <b>생각해보기</b> · 도형을 닫으려면 회전각 × 꼭짓점 수 = 360°(별은 720°)여야 해요. 그래서 이론값은 삼각형 <b>120°</b>, 별 <b>144°</b>입니다. 실습 자료의 값(130°, 146°)으로 그리면 어떻게 달라질까요?
+          <div class="tog" id="tog"><button data-m="lab" class="on">실습 자료 값</button><button data-m="theory">이론값</button></div>
+        </div>
+      </div>
+      <div>
+        <div class="panel"><h4>프리셋 도형</h4><div class="presets" id="presets"></div></div>
+        <div class="panel">
+          <h4>블록 추가</h4>
+          <div class="blocks">
+            <button data-add="forward">↑ 앞으로</button>
+            <button data-add="backward">↓ 뒤로</button>
+            <button data-add="wait">⏱ 기다림</button>
+            <button data-add="left">↺ 왼쪽</button>
+            <button data-add="right">↻ 오른쪽</button>
+            <button data-add="repeat">🔁 ×2 반복</button>
+            <button data-add="penDown" class="pd">✎ 펜 내림</button>
+            <button data-add="penUp" class="pu">✎ 펜 올림</button>
+            <button data-add="undo">↶ 되돌리기</button>
+          </div>
+          <div class="params">
+            <label>거리 <input id="pDist" type="number" min="1" max="15" value="5"> cm</label>
+            <label>각도 <input id="pAng" type="number" min="1" max="360" value="90"> °</label>
+          </div>
+        </div>
+        <div class="panel">
+          <h4 style="display:flex;justify-content:space-between">코딩 시퀀스 (<span id="cnt">0</span>개)<button id="clearBtn" style="min-height:28px;padding:0 8px;background:none;color:#ff8f8f;font-size:13px">전체 삭제</button></h4>
+          <div id="seq"></div>
+        </div>
+        <div class="run"><button id="runBtn">▶ 실행하기</button><button id="resetBtn">↺ 초기화</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.three ul,.three ol{margin:10px 0 0;padding-left:20px}
+.three li{margin:4px 0}
+.dark{background:var(--dk);color:#fff;border-color:var(--dk)}
+.dark h3{color:var(--y)}
+.missions{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+.mis{border-radius:24px;padding:26px;display:flex;gap:16px;align-items:flex-start}
+.mis svg{width:72px;flex:none}
+.mis.a{background:var(--y);color:var(--dk)}
+.mis.b{background:var(--dk);color:#fff}.mis.b h3{color:var(--y)}
+@media(max-width:860px){.three,.missions{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="p3">
+  <div class="wrap">
+    <div class="head"><span class="tag">3교시</span><div><h2>확장활동 : 오토카 (Auto Car 201) & 핑퐁 축구</h2><p>큐브 2개로 오토카를 만들고 조이스틱으로 정밀하게 조종합니다.</p></div></div>
+    <div class="grid three">
+      <div class="card"><h3>오토카 준비물</h3>
+        <ul><li>큐브 2개, 바퀴 2개</li><li>연결 부품 C2-13, C2-08, C2-07 각 1개</li><li>모터 홀더 MD-01 2개</li><li>PingPong 앱</li></ul></div>
+      <div class="card"><h3>연결 가이드</h3>
+        <ol><li>큐브 2개 그림 → Auto Car (201) 선택</li><li>왼쪽(별 모양) 큐브 버튼 → <b style="color:var(--r)">1번 빨강</b></li><li>오른쪽(네모) 큐브 버튼 → <b style="color:var(--g)">2번 초록</b></li></ol></div>
+      <div class="card dark"><h3>조이스틱 & 속도</h3>
+        <p><b>방향키 모드</b>로 상·하·좌·우와 속도를 조절하거나, <b>조이스틱 모드</b>에서 SPEED 계기판을 보며 자유롭게 운전하세요.</p></div>
+    </div>
+    <div class="grid missions">
+      <div class="mis a">
+        <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="6" y="30" width="18" height="18" rx="4" fill="#16181d"/><rect x="27" y="22" width="18" height="18" rx="4" fill="#16181d"/><rect x="48" y="30" width="18" height="18" rx="4" fill="#16181d"/><path d="M10 60h52" stroke="#16181d" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="10" r="5" fill="#fff" stroke="#16181d" stroke-width="3"/></svg>
+        <div><h3>미션 1 · 핑퐁 군무</h3><p>여러 대의 핑퐁로봇에 같은 모션 시퀀스를 코딩해 음악에 맞춘 군무를 완성하세요.</p></div>
+      </div>
+      <div class="mis b">
+        <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="26" fill="#fff" stroke="#ffd21f" stroke-width="4"/><path d="M36 22l10 8-4 12H30l-4-12z" fill="#16181d"/></svg>
+        <div><h3>미션 2 · 핑퐁 축구</h3><p>오토카를 조종해 팀원과 패스하고 상대 골대에 공을 넣어 승리하세요!</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#clean{padding:40px 0 64px}
+.cl{display:grid;gap:10px;margin-top:16px}
+.cl label{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;border:2px solid var(--line);background:var(--card);cursor:pointer}
+.cl input{width:24px;height:24px;accent-color:var(--y2);flex:none;margin-top:2px}
+.cl label:has(input:checked){border-color:var(--y2);background:light-dark(#fff7cf,#2b2817)}
+.cl b{display:block;font-size:17px}
+.cl span{color:var(--mute);font-size:15px}
+.prog{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:14px}
+.prog i{display:block;height:100%;width:0;background:var(--y2);transition:width .4s}
+#done{display:none;margin-top:16px;background:var(--y);color:var(--dk);border-radius:18px;padding:18px;text-align:center;font-weight:900;font-size:18px}
+footer{background:var(--dk);color:#a6adbb;padding:28px 0;font-size:14px}
+footer b{color:#fff}
+</style>
+<section id="clean">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:0"><span class="tag">정리</span><div><h2>수업 후 정리 체크리스트</h2><p>세 단계를 모두 마치고 직접 체크하세요. <b id="pct">0 / 3 완료</b></p></div></div>
+    <div class="prog"><i id="bar"></i></div>
+    <div class="cl">
+      <label><input type="checkbox" class="cc" id="c1"><div><b>1. 리벳 툴로 로봇 분해하기</b><span>부품이 부러지지 않도록 검은색 분해 툴로 조심히 분리합니다.</span></div></label>
+      <label><input type="checkbox" class="cc" id="c2"><div><b>2. 노란 버튼을 길게 눌러 전원 끄기</b><span>모든 큐브의 LED가 완전히 꺼졌는지 확인합니다.</span></div></label>
+      <label><input type="checkbox" class="cc" id="c3"><div><b>3. 교구함에 처음 상태 그대로 정리하기</b><span>빠진 부품이 없는지 확인하고 뚜껑을 닫아 제자리에 둡니다.</span></div></label>
+    </div>
+    <div id="done">수고했어요! 교구 정리까지 완벽하게 끝났습니다.</div>
+  </div>
+</section>
+<footer><div class="wrap"><b>슬기로운 핑퐁 체험</b> · 중·고등학생 실습 수업용 웹 교안</div></footer>
+
+<style>
+#modal{position:fixed;inset:0;z-index:50;background:#000a;display:none;place-items:center;padding:16px}
+#modal.show{display:grid}
+.mbox{background:var(--card);border-radius:26px;max-width:440px;width:100%;padding:26px;border:3px solid var(--y)}
+.mbox .facts div:last-child{background:var(--dk);color:#fff}
+#okBtn{width:100%;margin-top:16px;background:var(--y);color:var(--dk);min-height:50px}
+</style>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="mbox">
+    <h3 id="mt">수업 전 약속</h3>
+    <div class="facts">
+      <div><b>교구 정리 약속</b><br>활동이 끝나면 교구는 처음 상태 그대로 정리해요.</div>
+      <div><b style="color:var(--y)">전원 버튼 사용법</b><br>불이 켜져 있으면 ON, 꺼져 있으면 OFF.<br>노란 버튼을 길게 눌러 전원을 꺼요.</div>
+    </div>
+    <button id="okBtn">확인했습니다!</button>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+// 모달
+const modal=$('modal');
+$('promiseBtn').onclick=()=>modal.classList.add('show');
+$('okBtn').onclick=()=>modal.classList.remove('show');
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('show')};
+addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
+
+// 네비 활성화
+const links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+['p1','p2','p3','clean'].forEach(id=>io.observe($(id)));
+
+// AI 레벨
+const ai=[
+ ['단순 제어 프로그램','가전제품에 들어간 아주 단순한 제어 프로그램입니다. 정해진 대로만 움직여요.','온도 조절 에어컨, 세탁기'],
+ ['고전적인 인공지능','행동 패턴이 다양해지고, 규칙을 바탕으로 탐색과 추론을 합니다.','장기 프로그램, 청소 로봇, 질문 응답 AI'],
+ ['기계학습 인공지능','빅데이터를 바탕으로 스스로 판단합니다. 검색엔진 등에 들어 있어요.','검색 엔진, 영상 추천 알고리즘'],
+ ['딥러닝 인공지능','학습에 쓸 특징(입력값)까지 스스로 찾아내 학습합니다.','자율주행 객체 인식, 생성형 AI']];
+$('aiTabs').innerHTML=ai.map((_,i)=>`<button data-i="${i}">LEVEL ${i+1}</button>`).join('');
+function showAi(i){
+  const d=ai[i];
+  $('aiBox').innerHTML=`<small>LEVEL 0${i+1}</small><h3 style="color:#fff;margin:4px 0 6px">${d[0]}</h3><p>${d[1]}</p><div class="bar"><i style="width:${(i+1)*25}%"></i></div><span class="pill">예: ${d[2]}</span>`;
+  $('aiTabs').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j==i));
+}
+$('aiTabs').onclick=e=>{const b=e.target.closest('button');if(b)showAi(+b.dataset.i)};
+showAi(0);
+
+// 자율주행
+const au=[['비자동화','운전자가 차를 직접 제어합니다.'],['운전자 보조','가속, 조향 등 일부 기능을 보조합니다.'],['부분 자동화','차량과 차선을 인식해 자동으로 조절합니다.'],['조건부 자동화','운전자 조작 없이 일정 구간 자율주행이 가능합니다.'],['고도 자동화','운전자 개입 없이 스스로 상황을 통제해 주행합니다.'],['완전 자동화','운전자 없이 주행하는 완전한 자율주행입니다.']];
+$('autoBtns').innerHTML=au.map((_,i)=>`<button data-s="${i}">${i}단계</button>`).join('');
+function showAuto(s){
+  s=+s;$('autoRange').value=s;$('autoBadge').textContent=s+'단계';
+  $('autoTxt').innerHTML=`<div><small>LEVEL ${s} · ${au[s][0]}</small><div>${au[s][1]}</div></div><span class="pill">운전자 개입 ${100-s*20}%</span>`;
+  $('autoBtns').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===s));
+  $('car').style.left=(12+s*15)+'%';
+  $('driver').style.opacity=Math.max(0,1-s/4.5);
+  $('sensor').setAttribute('opacity',s?0.3+s*0.14:0);
+}
+$('autoRange').oninput=e=>showAuto(e.target.value);
+$('autoBtns').onclick=e=>{const b=e.target.closest('button');if(b)showAuto(b.dataset.s)};
+showAuto(0);
+
+// 체크리스트
+function upd(){
+  const c=[...document.querySelectorAll('.cc')],n=c.filter(x=>x.checked).length;
+  $('pct').textContent=`${n} / ${c.length} 완료`;$('bar').style.width=n/c.length*100+'%';
+  $('done').style.display=n===c.length?'block':'none';
+}
+document.querySelectorAll('.cc').forEach(c=>c.addEventListener('change',upd));
+addEventListener('load',upd);
+
+// 공통 드로잉 함수
+function drawBot(ctx,b){
+  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a*Math.PI/180);
+  ctx.fillStyle='#16181d';ctx.fillRect(-10,-18,20,6);ctx.fillRect(-10,12,20,6);
+  ctx.beginPath();ctx.moveTo(18,0);ctx.lineTo(-12,-12);ctx.lineTo(-12,12);ctx.closePath();
+  ctx.fillStyle='#ffd21f';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#16181d';ctx.stroke();
+  ctx.beginPath();ctx.arc(0,0,4,0,7);ctx.fillStyle=b.pen?'#ef4444':'#3b82f6';ctx.fill();ctx.restore();
+}
+function fit(cv){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return{c,w:r.width,h:r.height}}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// 히어로: 별 그리기 반복
+{
+  const cv=$('heroCv');let F=fit(cv),t=0,pts=[];
+  const ro=new ResizeObserver(()=>{F=fit(cv)});ro.observe(cv);
+  function star(){const R=Math.min(F.w,F.h)*.36,cx=F.w/2,cy=F.h/2+8,p=[];for(let i=0;i<=5;i++){const g=(-90+i*144)*Math.PI/180;p.push([cx+R*Math.cos(g),cy+R*Math.sin(g)])}return p}
+  function frame(){
+    pts=star();const seg=Math.min(5,Math.floor(t)),f=t-seg,{c}=F;
+    c.clearRect(0,0,F.w,F.h);c.lineWidth=5;c.lineCap='round';c.lineJoin='round';c.strokeStyle='#16181d';
+    c.beginPath();c.moveTo(...pts[0]);for(let i=1;i<=seg;i++)c.lineTo(...pts[i]);
+    const k=Math.min(seg,4),a=Math.atan2(pts[k+1][1]-pts[k][1],pts[k+1][0]-pts[k][0])*180/Math.PI;
+    let x=pts[seg][0],y=pts[seg][1];
+    if(seg<5){x+=(pts[seg+1][0]-pts[seg][0])*f;y+=(pts[seg+1][1]-pts[seg][1])*f;c.lineTo(x,y)}
+    c.stroke();
+    drawBot(c,{x,y,a,pen:true});
+    t+=0.012;if(t>6.2)t=0;
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  frame();if(reduce){t=5;frame()}
+}
+
+// 시뮬레이터
+const cv=$('cv');let S=fit(cv),seq=[],running=false,bot,paths=[],mode='lab',preset='star',cur=-1;
+const PX=20;
+function home(){bot={x:S.w/2-40,y:S.h/2+30,a:0,pen:true};paths=[]}
+function scene(){const c=S.c;c.clearRect(0,0,S.w,S.h);c.lineWidth=3.5;c.lineCap='round';c.strokeStyle='#16181d';
+  c.beginPath();for(const p of paths){c.moveTo(p[0],p[1]);c.lineTo(p[2],p[3])}c.stroke();drawBot(c,bot)}
+new ResizeObserver(()=>{S=fit(cv);if(!running){home();scene()}}).observe(cv);
+const PRE={square:['사각형',4,{lab:90,theory:90},'left'],triangle:['삼각형',3,{lab:130,theory:120},'left'],star:['별',5,{lab:146,theory:144},'right'],hexa:['육각형',6,{lab:60,theory:60},'left']};
+$('presets').innerHTML=Object.entries(PRE).map(([k,v])=>`<button data-p="${k}">${v[0]}</button>`).join('');
+function load(k){if(running)return;preset=k;const [,n,ang,dir]=PRE[k],a=ang[mode];
+  seq=[{t:'penDown'}];for(let i=0;i<n;i++)seq.push({t:'forward',v:5},{t:dir,v:a});seq.push({t:'penUp'});
+  $('presets').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===k));
+  render();home();scene();$('status').textContent=`${PRE[k][0]} · 5cm, ${a}°×${n}`}
+const LB={forward:b=>'↑ '+b.v+'cm',backward:b=>'↓ '+b.v+'cm',left:b=>'↺ '+b.v+'°',right:b=>'↻ '+b.v+'°',wait:()=>'⏱ 대기',penDown:()=>'✎ 내림',penUp:()=>'✎ 올림',repeat:()=>'🔁 ×2'};
+function render(){$('cnt').textContent=seq.length;
+  $('seq').innerHTML=seq.length?seq.map((b,i)=>`<button data-r="${i}" class="${i===cur?'cur':''}">${LB[b.t](b)}</button>`).join(''):'<span style="color:#8b92a1;font-size:14px;padding:4px">프리셋을 고르거나 블록을 눌러 시작하세요.</span>'}
+$('seq').onclick=e=>{const b=e.target.closest('[data-r]');if(b&&!running){seq.splice(+b.dataset.r,1);render()}};
+const num=(id,d)=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:d};
+document.querySelector('.blocks').onclick=e=>{const b=e.target.closest('button');if(!b||running)return;const t=b.dataset.add;
+  if(t==='undo')seq.pop();
+  else if(t==='forward'||t==='backward')seq.push({t,v:num('pDist',5)});
+  else if(t==='left'||t==='right')seq.push({t,v:num('pAng',90)});
+  else seq.push({t});
+  $('presets').querySelectorAll('button').forEach(x=>x.classList.remove('on'));render()};
+$('presets').onclick=e=>{const b=e.target.closest('button');if(b)load(b.dataset.p)};
+$('tog').onclick=e=>{const b=e.target.closest('button');if(!b||running)return;mode=b.dataset.m;
+  $('tog').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));load(preset)};
+$('clearBtn').onclick=()=>{if(running)return;seq=[];render();$('status').textContent='대기 중'};
+$('resetBtn').onclick=()=>{if(running)return;home();scene();$('status').textContent='초기화됨'};
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+function expand(){const out=[];seq.forEach((b,i)=>{if(b.t==='repeat'){const prev=out.slice();prev.forEach(p=>out.push(p))}else out.push({...b,i})});return out}
+async function run(){if(running||!seq.length)return;running=true;home();scene();$('status').textContent='실행 중...';
+  for(const b of expand()){cur=b.i;render();
+    if(b.t==='penDown'||b.t==='penUp'){bot.pen=b.t==='penDown';scene();await sleep(160)}
+    else if(b.t==='wait')await sleep(400);
+    else if(b.t==='forward'||b.t==='backward'){const d=b.v*PX*(b.t==='forward'?1:-1)/16,r=bot.a*Math.PI/180;
+      for(let s=0;s<16;s++){const x=bot.x,y=bot.y;bot.x+=Math.cos(r)*d;bot.y+=Math.sin(r)*d;if(bot.pen)paths.push([x,y,bot.x,bot.y]);scene();await sleep(20)}}
+    else{const d=b.v*(b.t==='right'?1:-1)/12;for(let s=0;s<12;s++){bot.a+=d;scene();await sleep(20)}}
+  }
+  cur=-1;render();running=false;
+  const gap=paths.length?Math.hypot(paths[0][0]-bot.x,paths[0][1]-bot.y):99;
+  $('status').textContent=paths.length&&gap<4?'완료! 도형이 딱 닫혔어요 ✔':'완료! 시작점과 끝점이 어긋났어요';
+}
+$('runBtn').onclick=run;
+home();load('star');
+}
+</script>
+</body>
+</html>
